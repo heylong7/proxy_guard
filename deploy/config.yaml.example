@@ -1,0 +1,103 @@
+# ProxyGuard 主配置示例
+# 部署到落地机后务必设置权限：chmod 0600 /etc/proxy-guard/config.yaml && chown root:root /etc/proxy-guard/config.yaml
+
+data_dir: /var/lib/proxy-guard
+wan_interface: eth0
+
+# SSH 管理口（代码级硬保护：严禁混入 proxy_ports，严禁被任何防火墙规则触碰）
+ssh_port: 8086
+
+# 允许按独占来源 IP 封禁的代理入站端口白名单
+proxy_ports:
+  - port: 443
+    proto: tcp
+  - port: 8443
+    proto: udp
+
+timezone: Asia/Shanghai
+
+billing:
+  # 可选: in_plus_out | max(in,out) | out_only
+  mode: in_plus_out
+  reset_day: 1
+
+singbox:
+  # 233boy 安装的实际内核路径通常为 /etc/sing-box/bin/sing-box（避免调用到 233boy 的 shell 包装脚本）
+  binary: /etc/sing-box/bin/sing-box
+  main_config: /etc/sing-box/config.json
+  conf_dir: /etc/sing-box/conf
+  guard_config_output: /etc/sing-box/conf/00-pg-guard.json
+  version_pin: "1.11.4"
+  # 可选: file | journald
+  log_source: file
+  log_file: /var/log/sing-box/access.log
+  journal_unit: sing-box
+  enable_resolve: false
+  deny_outbound:
+    # 默认 socks 指向本机关闭端口；若 PoC 确认 block 出站可用可改为 block
+    type: socks
+    server: 127.0.0.1
+    server_port: 1
+
+clash_api:
+  external_controller: 127.0.0.1:9090
+  # 至少 32 字节随机密钥；留空时 gen-config 会自动生成并打印，随后回填到此处
+  secret: "REPLACE_WITH_32_BYTE_RANDOM_SECRET_VALUE"
+  poll_interval: 2s
+
+telegram:
+  bot_token: "REPLACE_WITH_BOT_TOKEN"
+  admin_ids:
+    - 123456789
+
+backup:
+  # 必须配置 age1 公钥（通过 age-keygen 生成），未配置时 /backup 与 CLI backup 拒绝执行
+  age_recipient: "age1replacewithyourpublickey..."
+
+# 阶段三可选：受控 OpenAI 兼容 LLM 排障助手（双层只读日志诊断工具 + 一次性提案卡片）
+# llm:
+#   base_url: "https://api.openai.com/v1"
+#   api_key: "sk-..."
+#   model: "gpt-6-luna"
+#   # 可选：OpenAI 推理模型在 /v1/chat/completions 带 function tools 时需设为 "none"（留空也会自动回退探测）
+#   reasoning_effort: "none"
+#   # 默认 true（允许在排障时返回访问目标域名与目标地址；客户端/中转及管理员 SSH 源 IP 始终脱敏）
+#   allow_domains: true
+
+thresholds:
+  port25_per_min: 5
+  mail_submission_per_min: 30
+  private_ip_per_min: 100
+  active_conn_warn: 300
+  active_conn_high: 800
+  single_domain_per_min: 180
+  single_domain_minutes: 2
+  domain_whitelist:
+    - cloudflare.com
+    - googlevideo.com
+    - akamaihd.net
+  traffic_15m_warn_gb: 15
+  traffic_15m_high_gb: 40
+  alert_dedup_minutes: 10
+
+quotas:
+  - scope: total
+    target: "*"
+    monthly_bytes: 1073741824000 # 1 TB
+    on_full: notify
+  - scope: user
+    target: u1
+    monthly_bytes: 214748364800  # 200 GB
+    on_full: auto_ban
+
+relays:
+  - name: 中转A
+    ips: ["198.51.100.10"]
+    exclusive: false
+  - name: 中转B
+    ips: ["203.0.113.20"]
+    exclusive: true
+
+users:
+  - name: u1
+  - name: u2

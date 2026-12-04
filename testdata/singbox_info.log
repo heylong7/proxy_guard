@@ -1,0 +1,9 @@
+INFO[0001] [10001 0ms] inbound/vless[vless-in]: [u1] inbound connection from 10.0.0.1:54321
+INFO[0001] [10001 1ms] inbound/vless[vless-in]: [u1] inbound connection to smtp.example.com:25
+INFO[0002] [10002 0ms] inbound/hysteria2[hy2-in]: [u1] inbound connection from 10.0.0.1:55555
+INFO[0002] [10002 1ms] inbound/hysteria2[hy2-in]: [u1] inbound connection to tracker.example.org:6881
+INFO[0002] [10002 3ms] router: [10002 3ms] match[3] protocol=bittorrent => reject
+INFO[0003] [10003 0ms] inbound/vless[vless-in]: inbound connection from [2001:db8::1]:44321
+INFO[0003] [10003 1ms] inbound/vless[vless-in]: inbound connection to 192.168.1.50:80
+INFO[0004] [10004 0ms] inbound/vless[vless-in]: [u2] inbound connection from 10.0.0.1:60001
+INFO[0004] [10004 1ms] inbound/vless[vless-in]: [u2] inbound connection to normal-site.example.net:443

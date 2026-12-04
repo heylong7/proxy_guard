@@ -1,0 +1,36 @@
+{
+  "downloadTotal": 52428800,
+  "uploadTotal": 10485760,
+  "connections": [
+    {
+      "id": "conn-u1-vless",
+      "upload": 2097152,
+      "download": 10485760,
+      "chains": ["direct", "sel-u1"],
+      "metadata": {
+        "sourceIP": "10.0.0.1",
+        "type": "vless/vless-in"
+      }
+    },
+    {
+      "id": "conn-u1-hy2",
+      "upload": 1048576,
+      "download": 5242880,
+      "chains": ["direct", "sel-u1"],
+      "metadata": {
+        "sourceIP": "10.0.0.1",
+        "type": "hysteria2/hy2-in"
+      }
+    },
+    {
+      "id": "conn-relayb-unattrib",
+      "upload": 512000,
+      "download": 1024000,
+      "chains": ["direct"],
+      "metadata": {
+        "sourceIP": "2001:db8::1",
+        "type": "vless/vless-in"
+      }
+    }
+  ]
+}

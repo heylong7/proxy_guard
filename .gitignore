@@ -1,0 +1,15 @@
+/proxy-guard
+/proxy-guard.exe
+/dist/
+*.db
+*.db-wal
+*.db-shm
+*.age
+*.tmp
+
+/.scratch/
+/scratch/
+/docs/
+AGENTS.md
+/deploy/POC_ACCEPTANCE_HANDBOOK.md
+/config.yaml

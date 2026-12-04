@@ -1,0 +1,24 @@
+[Unit]
+Description=ProxyGuard Exit-Node Proxy Monitor & Guard Agent
+After=network-online.target sing-box.service
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/local/bin/proxy-guard run -c /etc/proxy-guard/config.yaml
+Restart=always
+RestartSec=5
+WatchdogSec=60
+
+# Security hardening (narrow root capabilities for ufw / conntrack / tc)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+StateDirectory=proxy-guard
+StateDirectoryMode=0700
+ReadWritePaths=/etc/ufw /run
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_DAC_READ_SEARCH
+
+[Install]
+WantedBy=multi-user.target
